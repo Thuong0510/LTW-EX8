@@ -1,0 +1,237 @@
+/* ===== Reset nhỏ & biến màu ===== */
+* { box-sizing: border-box; }
+:root{
+    --bg: #eef1ff;
+    --card-bg: #ffffff;
+    --primary: #5932ea;   /* tím chính */
+    --primary-2: #6b4cf2; /* tím nhạt hơn chút */
+    --text: #1e1e2d;
+    --muted: #6a6a7b;
+    --ring: rgba(50, 20, 161, 0.35);
+    --shadow: 0 20px 60px rgba(27, 27, 58, .18);
+}
+
+/* ===== Nền & căn giữa ===== */
+body{
+    margin:0;
+    min-height:100vh;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color: var(--text);
+    background: radial-gradient(1200px 600px at 20% -10%, rgba(89,50,234,.18), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(119,77,255,.12), transparent 55%),
+    var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 40px 20px;
+}
+
+/* ===== Card ===== */
+.card{
+    width: min(820px, 92vw);
+    background: var(--card-bg);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: clamp(28px, 4vw, 48px);
+    position: relative;
+}
+
+/* ===== Heading ===== */
+.title{
+    margin: 0 0 26px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    line-height: 1.15;
+    letter-spacing: .04em;
+    color: var(--primary);
+    font-size: clamp(28px, 4.2vw, 44px);
+}
+
+/* ===== Sub heading (thanks page) ===== */
+.subtle{
+    color: #1e4078;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 6px 0 22px;
+}
+
+/* ===== Form ===== */
+.form{
+    display: grid;
+    gap: 18px;
+    margin-top: 6px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns: 120px 1fr; /* label nhỏ hơn (120 thay 180) */
+    gap: 8px;  /* giảm khoảng trống */
+    align-items: center;
+}
+
+.label{
+    font-weight: 700;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.input{
+    height: 48px;
+    border: 2px solid #e6e6f3;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 16px;
+    outline: none;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s, transform .06s;
+}
+.input:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 6px var(--ring);
+}
+.input:hover{ transform: translateY(-1px); }
+
+/* ===== Button ===== */
+.btn{
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 48px;
+    padding: 0 26px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .02em;
+    box-shadow: 0 10px 24px rgba(89,50,234,.35);
+    transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+}
+.btn:hover{ filter: brightness(1.05); }
+.btn:active{ transform: translateY(1px) scale(.99); }
+
+/* Nút giữa card */
+.actions{
+    display:flex;
+    justify-content:center;
+    margin-top: 18px;
+}
+
+/* ===== Bảng thông tin (thanks) ===== */
+.info{
+    width: 100%;
+    max-width: 640px;
+    margin: 15px 140px;
+    display: grid;
+    gap: 16px;
+}
+.info .row{
+    display: grid;
+    grid-template-columns: 100px auto; /* cột 1: label, cột 2: value */
+    align-items: center;
+}
+.key{
+    font-weight: 700;
+    color: var(--text);   /* label màu đen đậm */
+    text-align: left;
+}
+.val{
+    font-weight: 600;
+    color: var(--primary);   /* value tím */
+    text-align: left;
+}
+
+/* ===== Responsive nhỏ ===== */
+@media (max-width: 640px){
+    .row, .info .row{ grid-template-columns: 1fr; }
+    .label{ margin-bottom: 6px; }
+}
+/* ===== New sections ===== */
+.section{ margin-top: 24px; }
+.section-title{
+    margin: 6px 0 12px;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 800;
+    color: #1e4078;
+}
+.options{
+    display: flex; flex-wrap: wrap;
+    gap: 14px 22px; align-items: center;
+}
+.choice{ display: inline-flex; align-items: center; gap: 8px;
+    font-weight: 600; color: var(--text);
+}
+.choice input{ width: 18px; height: 18px; accent-color: var(--primary); }
+/* ===== Thanks: pill & badge ===== */
+.pill{
+    display: inline-block;
+    padding: 6px 12px;
+    background: #f1f2ff;
+    border: 1.5px solid #e0e2ff;
+    border-radius: 999px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.badge{
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+}
+.badge--yes{
+    background: #ecfdf5;
+    color: #047857;
+    border: 1.5px solid #bbf7d0;
+}
+.badge--no{
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1.5px solid #fecaca;
+}
+/* --- extra section (Exercise 8-1) --- */
+.extra {
+    margin-top: 24px;
+}
+.extra-title{
+    text-align:center;
+    margin: 24px 0 10px;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 800;
+    color: #1e4078;
+    letter-spacing: .02em;
+}
+.info--extra{
+    margin-top: 8px;            /* sát tiêu đề EXTRA hơn một chút */
+}
+.info--extra .val{
+    color: var(--primary);
+    font-weight: 600;
+}
+.kv{
+    display: grid;
+    grid-template-columns: 160px auto;
+    column-gap: 16px; row-gap: 12px;
+    max-width: 640px; margin: 0 auto;
+    align-items: center;
+}
+.k{ font-weight: 800; text-align: right; color: var(--text); }
+.v{ font-weight: 600; color: var(--text); }
+
+/* --- small helper --- */
+.note{
+    text-align: center;
+    color: #3b3b59;
+    margin-top: 16px;
+}
+/* ===== Footer ===== */
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: 700;
+    color: #1e1e2d;
+    font-size: 20px;
+}
